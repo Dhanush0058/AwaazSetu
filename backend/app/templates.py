@@ -1,0 +1,105 @@
+from typing import Dict
+
+SUPPORTED_LANGUAGES = ("en-IN", "hi-IN", "te-IN", "ta-IN", "kn-IN")
+
+TEMPLATES: Dict[str, Dict[str, str]] = {
+    "en-IN": {
+        "greeting": "Namaste! Welcome to AwaazSetu. What problem are you facing today? You can speak in your own language.",
+        "ask_problem": "Could you please describe the civic problem you are facing?",
+        "ask_location": "Which area, street, or nearby landmark is this problem at?",
+        "ask_duration": "Since when have you been facing this problem?",
+        "unclear_repeat": "Sorry, I did not catch that clearly. Please repeat {part} clearly.",
+        "unclear_switch_text": "I am having trouble hearing clearly. Please type your message below so I can help you right away.",
+        "confirm": "You reported a {category} problem near {location}{duration_part}. Should I register this complaint?",
+        "registered": "Your complaint has been registered. Your complaint ID is {public_id}, assigned to {department}. Expected resolution time is {sla_hours} hours.",
+        "cancelled": "Okay, I have not registered the complaint. You can tell me what to change or start over.",
+        "status_summary": "Complaint {public_id} ({category}) is currently {status} with {department}, at {authority_level} level. Next deadline is {due_at}.",
+        "escalated_notice": "Your complaint {public_id} has exceeded its expected resolution time. It has been escalated for further attention.",
+        "no_complaints": "You do not have any registered complaints yet. Would you like to report a problem?",
+        "feedback_ask": "Your complaint {public_id} is marked as Resolved by Authority. Has the problem actually been fixed?",
+        "feedback_confirmed": "Thank you for confirming! Your complaint {public_id} is now closed.",
+        "feedback_reopened": "I am sorry it is still not fixed. I have reopened complaint {public_id} and escalated it to {authority_level}.",
+        "consent_needed": "Please give your consent to save your complaint details before we register it.",
+    },
+    "hi-IN": {
+        "greeting": "नमस्ते! आवाज़सेतु में आपका स्वागत है। आज आपको क्या समस्या हो रही है? आप अपनी भाषा में बोल सकते हैं।",
+        "ask_problem": "कृपया बताएं कि आपको किस समस्या का सामना करना पड़ रहा है?",
+        "ask_location": "यह समस्या किस इलाके, गली या लैंडमार्क के पास है?",
+        "ask_duration": "यह समस्या कितने दिनों से है?",
+        "unclear_repeat": "माफ कीजिए, मुझे ठीक से सुनाई नहीं दिया। कृपया {part} फिर से साफ बोलें।",
+        "unclear_switch_text": "आवाज़ साफ नहीं आ रही है। कृपया नीचे अपना संदेश टाइप करें ताकि मैं तुरंत मदद कर सकूं।",
+        "confirm": "आपने {location} के पास {category} की समस्या बताई है{duration_part}। क्या मैं यह शिकायत दर्ज कर दूं?",
+        "registered": "आपकी शिकायत दर्ज हो गई है। आपका शिकायत नंबर {public_id} है, जो {department} को सौंपा गया है। समाधान का अपेक्षित समय {sla_hours} घंटे है।",
+        "cancelled": "ठीक है, मैंने शिकायत दर्ज नहीं की है। आप बता सकते हैं कि क्या बदलना है।",
+        "status_summary": "शिकायत {public_id} ({category}) अभी {status} है, विभाग {department}, स्तर {authority_level}। अगली समय सीमा {due_at} है।",
+        "escalated_notice": "आपकी शिकायत {public_id} की समय सीमा पूरी हो गई है। इसे उच्च अधिकारी के पास आगे बढ़ा दिया गया है।",
+        "no_complaints": "आपकी कोई दर्ज शिकायत नहीं मिली। क्या आप नई समस्या दर्ज करना चाहते हैं?",
+        "feedback_ask": "आपकी शिकायत {public_id} को अधिकारी ने हल किया हुआ बताया है। क्या समस्या वास्तव में ठीक हो गई है?",
+        "feedback_confirmed": "पुष्टि करने के लिए धन्यवाद! आपकी शिकायत {public_id} अब बंद कर दी गई है।",
+        "feedback_reopened": "असुविधा के लिए खेद है। मैंने शिकायत {public_id} को फिर से खोल दिया है और {authority_level} के पास भेज दिया है।",
+        "consent_needed": "शिकायत दर्ज करने से पहले कृपया अपना डेटा सहेजने की अनुमति दें।",
+    },
+    "te-IN": {
+        "greeting": "నమస్తే! ఆవాజ్‌సేతుకు స్వాగతం. ఈరోజు మీరు ఎదుర్కొంటున్న సమస్య ఏమిటి? మీరు మీ భాషలో మాట్లాడవచ్చు.",
+        "ask_problem": "దయచేసి మీకు ఉన్న సమస్య ఏమిటో చెప్పండి?",
+        "ask_location": "ఈ సమస్య ఏ ప్రాంతం, వీధి లేదా ల్యాండ్‌మార్క్ దగ్గర ఉంది?",
+        "ask_duration": "ఈ సమస్య ఎన్ని రోజుల నుండి ఉంది?",
+        "unclear_repeat": "క్షమించండి, నాకు స్పష్టంగా వినిపించలేదు. దయచేసి {part} మళ్ళీ స్పష్టంగా చెప్పండి.",
+        "unclear_switch_text": "మాట స్పష్టంగా వినిపించడం లేదు. దయచేసి క్రింద టైప్ చేయండి, నేను వెంటనే సహాయం చేస్తాను.",
+        "confirm": "మీరు {location} దగ్గర {category} సమస్య గురించి చెప్పారు{duration_part}. ఈ ఫిర్యాదును నమోదు చేయమంటారా?",
+        "registered": "మీ ఫిర్యాదు నమోదు చేయబడింది. మీ ఫిర్యాదు ఐడి {public_id}, {department} కు కేటాయించబడింది. పరిష్కార సమయం {sla_hours} గంటలు.",
+        "cancelled": "సరే, నేను ఫిర్యాదును నమోదు చేయలేదు. ఏమి మార్చాలో చెప్పండి.",
+        "status_summary": "ఫిర్యాదు {public_id} ({category}) ప్రస్తుతం {status} స్థితిలో ఉంది, విభాగం {department}, స్థాయి {authority_level}. తదుపరి గడువు {due_at}.",
+        "escalated_notice": "మీ ఫిర్యాదు {public_id} పరిష్కార గడువు దాటింది. తదుపరి చర్య కోసం పై అధికారికి పంపబడింది.",
+        "no_complaints": "మీ పేరుపై ఇంకా ఏ ఫిర్యాదులు నమోదు కాలేదు. కొత్త సమస్య చెప్పాలనుకుంటున్నారా?",
+        "feedback_ask": "మీ ఫిర్యాదు {public_id} పరిష్కరించబడినట్లు అధికారి గుర్తించారు. సమస్య నిజంగానే పరిష్కారమైందా?",
+        "feedback_confirmed": "ధన్యవాదాలు! మీ ఫిర్యాదు {public_id} మూసివేయబడింది.",
+        "feedback_reopened": "సమస్య ఇంకా పరిష్కారం కానందుకు చింతిస్తున్నాము. ఫిర్యాదు {public_id} ను మళ్ళీ తెరిచి {authority_level} కు పంపాము.",
+        "consent_needed": "ఫిర్యాదు నమోదు చేసే ముందు దయచేసి మీ వివరాలను భద్రపరచడానికి అనుమతి ఇవ్వండి.",
+    },
+    "ta-IN": {
+        "greeting": "வணக்கம்! ஆவாஸ்சேதுவிற்கு வரவேற்கிறோம். இன்று நீங்கள் சந்திக்கும் பிரச்சனை என்ன? உங்கள் மொழியில் பேசலாம்.",
+        "ask_problem": "தயவுசெய்து உங்கள் பிரச்சனையைப் பற்றி சொல்லுங்கள்?",
+        "ask_location": "இந்தப் பிரச்சனை எந்தப் பகுதி, தெரு அல்லது அடையாளத்திற்கு அருகில் உள்ளது?",
+        "ask_duration": "இந்தப் பிரச்சனை எத்தனை நாட்களாக உள்ளது?",
+        "unclear_repeat": "மன்னிக்கவும், தெளிவாகக் கேட்கவில்லை. தயவுசெய்து {part} மீண்டும் தெளிவாகச் சொல்லுங்கள்.",
+        "unclear_switch_text": "குரல் தெளிவாகக் கேட்கவில்லை. தயவுசெய்து கீழே தட்டச்சு செய்யவும்.",
+        "confirm": "{location} அருகே {category} பிரச்சனை இருப்பதாகக் கூறியுள்ளீர்கள்{duration_part}. இந்தப் புகாரைப் பதிவு செய்யட்டுமா?",
+        "registered": "உங்கள் புகார் பதிவு செய்யப்பட்டது. உங்கள் புகார் எண் {public_id}, {department} துறைக்கு ஒதுக்கப்பட்டது. எதிர்பார்க்கப்படும் தீர்வு நேரம் {sla_hours} மணி நேரம்.",
+        "cancelled": "சரி, புகார் பதிவு செய்யப்படவில்லை. என்ன மாற்ற வேண்டும் என்று சொல்லுங்கள்.",
+        "status_summary": "புகார் {public_id} ({category}) தற்போது {status} நிலையில் உள்ளது, துறை {department}, நிலை {authority_level}. அடுத்த காலக்கெடு {due_at}.",
+        "escalated_notice": "உங்கள் புகார் {public_id} காலக்கெடுவைத் தாண்டிவிட்டது. மேல் நடவடிக்கைக்காக உயரதிகாரிக்கு அனுப்பப்பட்டுள்ளது.",
+        "no_complaints": "உங்கள் பெயரில் புகார்கள் எதுவும் இல்லை. புதிய புகார் அளிக்க விரும்புகிறீர்களா?",
+        "feedback_ask": "உங்கள் புகார் {public_id} தீர்க்கப்பட்டதாக அதிகாரி குறித்துள்ளார். பிரச்சனை உண்மையில் சரியாகிவிட்டதா?",
+        "feedback_confirmed": "நன்றி! உங்கள் புகார் {public_id} மூடப்பட்டது.",
+        "feedback_reopened": "மன்னிக்கவும், பிரச்சனை இன்னும் தீரவில்லை. புகார் {public_id} மீண்டும் திறக்கப்பட்டு {authority_level} க்கு அனுப்பப்பட்டுள்ளது.",
+        "consent_needed": "புகார் பதிவு செய்வதற்கு முன் உங்கள் விவரங்களைச் சேமிக்க அனுமதி வழங்கவும்.",
+    },
+    "kn-IN": {
+        "greeting": "ನಮಸ್ಕಾರ! ಆವಾಜ್‌ಸೇತುಗೆ ಸ್ವಾಗತ. ಇಂದು ನೀವು ಎದುರಿಸುತ್ತಿರುವ ಸಮಸ್ಯೆ ಏನು? ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಬಹುದು.",
+        "ask_problem": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಮಸ್ಯೆ ಏನೆಂದು ತಿಳಿಸಿ?",
+        "ask_location": "ಈ ಸಮಸ್ಯೆ ಯಾವ ಪ್ರದೇಶ, ಬೀದಿ ಅಥವಾ ಗುರುತಿನ ಹತ್ತಿರ ಇದೆ?",
+        "ask_duration": "ಈ ಸಮಸ್ಯೆ ಎಷ್ಟು ದಿನಗಳಿಂದ ಇದೆ?",
+        "unclear_repeat": "ಕ್ಷಮಿಸಿ, ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು {part} ಮತ್ತೆ ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ.",
+        "unclear_switch_text": "ಧ್ವನಿ ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.",
+        "confirm": "{location} ಹತ್ತಿರ {category} ಸಮಸ್ಯೆ ಇದೆ ಎಂದು ತಿಳಿಸಿದ್ದೀರಿ{duration_part}. ಈ ದೂರನ್ನು ದಾಖಲಿಸಬಹುದೇ?",
+        "registered": "ನಿಮ್ಮ ದೂರು ದಾಖಲಾಗಿದೆ. ದೂರು ಸಂಖ್ಯೆ {public_id}, {department} ಇಲಾಖೆಗೆ ವಹಿಸಲಾಗಿದೆ. ನಿರೀಕ್ಷಿತ ಪರಿಹಾರ ಸಮಯ {sla_hours} ಗಂಟೆಗಳು.",
+        "cancelled": "ಸರಿ, ದೂರು ದಾಖಲಿಸಿಲ್ಲ. ಏನು ಬದಲಾಯಿಸಬೇಕು ಎಂದು ತಿಳಿಸಿ.",
+        "status_summary": "ದೂರು {public_id} ({category}) ಪ್ರಸ್ತುತ {status} ಸ್ಥಿತಿಯಲ್ಲಿದೆ, ಇಲಾಖೆ {department}, ಹಂತ {authority_level}. ಮುಂದಿನ ಗಡುವು {due_at}.",
+        "escalated_notice": "ನಿಮ್ಮ ದೂರು {public_id} ಗಡುವನ್ನು ಮೀರಿದೆ. ಹೆಚ್ಚಿನ ಗಮನಕ್ಕಾಗಿ ಮೇಲಧಿಕಾರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+        "no_complaints": "ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಯಾವುದೇ ದೂರುಗಳಿಲ್ಲ. ಹೊಸ ಸಮಸ್ಯೆ ದಾಖಲಿಸಲು ಬಯಸುವಿರಾ?",
+        "feedback_ask": "ನಿಮ್ಮ ದೂರು {public_id} ಪರಿಹರಿಸಲಾಗಿದೆ ಎಂದು ಅಧಿಕಾರಿ ಗುರುತಿಸಿದ್ದಾರೆ. ಸಮಸ್ಯೆ ನಿಜವಾಗಿಯೂ ಸರಿಹೋಗಿದೆಯೇ?",
+        "feedback_confirmed": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ದೂರು {public_id} ಮುಚ್ಚಲಾಗಿದೆ.",
+        "feedback_reopened": "ಕ್ಷಮಿಸಿ, ಸಮಸ್ಯೆ ಇನ್ನೂ ಬಗೆಹರಿಯದ ಕಾರಣ ದೂರು {public_id} ಅನ್ನು ಮತ್ತೆ ತೆರೆದು {authority_level} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+        "consent_needed": "ದೂರು ದಾಖಲಿಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಉಳಿಸಲು ಅನುಮತಿ ನೀಡಿ.",
+    },
+}
+
+
+def get_template(language: str, key: str, **kwargs) -> str:
+    lang = language if language in TEMPLATES else "en-IN"
+    tmpl = TEMPLATES[lang].get(key) or TEMPLATES["en-IN"][key]
+    try:
+        return tmpl.format(**kwargs)
+    except KeyError:
+        return tmpl
