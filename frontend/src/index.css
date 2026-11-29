@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* High-contrast accessible focus styles */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
